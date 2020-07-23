@@ -21,15 +21,15 @@ global foo
 foo = "p"
 
 class myCustomPluginApi(ApiCreator.ApiTemplates.EnableDisableApi):
-    def __init__(self):
-        super().__init__('0.1','my first api')
+    def __init__(self,v,n):
+        super().__init__(version = v,name = n)
     def start(self):
         self.FUNCS['ENABLE']()
         self.FUNCS['DISABLE']()
     def test(self):
         global foo
         print(foo)
-        foo+="+"
+        Nugget+="+"
     
 def main():
     d = dict(locals(), **globals())
@@ -46,14 +46,17 @@ print(foo)
 
 ```python
 #examplePlugin.py
-plugin = myCustomPluginApi()
+plugin = myCustomPluginApi('0.1', 'my plugin')
+name = plugin.INFO["name"]
+version = plugin.INFO["version"]
 
 @plugin.Enable
-def onEnable(): #can be named anything as long as you have the decorator
+def onEnable():
+    print(f"loaded {name} version {version}")
     plugin.test()
 
 @plugin.Disable
-def DisableFunction():  #can be named anything as long as you have the decorator
+def DisableFunction():
     plugin.test()
     print('pluginDisable')
 
