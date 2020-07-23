@@ -1,0 +1,61 @@
+### All that is really necessary for loading plugins is a portion of your code to load the plugins and a class that handles functions inside the plugins themselves.
+
+***
+
+#### There are template classes. All are listed below.
+
+`ApiCreator.ApiTemplates.BlankApi ` 
+
+`ApiCreator.ApiTemplates.EnableDisableApi`
+
+
+***
+
+#### Example Main File
+
+```python
+#Main.py
+from OpenPluginApi import ApiCreator
+
+global foo
+foo = "p"
+
+class myCustomPluginApi(ApiCreator.ApiTemplates.EnableDisableApi):
+    def __init__(self):
+        super().__init__('0.1','my first api')
+    def start(self):
+        self.FUNCS['ENABLE']()
+        self.FUNCS['DISABLE']()
+    def test(self):
+        global foo
+        print(foo)
+        foo+="+"
+    
+def main():
+    d = dict(locals(), **globals())
+    ApiCreator.PluginLoader.load("examplePlugin.py",d,d)
+
+main()
+print(foo)
+```
+
+***
+
+
+#### Example Plugin
+
+```python
+#examplePlugin.py
+plugin = myCustomPluginApi()
+
+@plugin.Enable
+def onEnable(): #can be named anything as long as you have the decorator
+    plugin.test()
+
+@plugin.Disable
+def DisableFunction():  #can be named anything as long as you have the decorator
+    plugin.test()
+    print('pluginDisable')
+
+plugin.start()
+```
