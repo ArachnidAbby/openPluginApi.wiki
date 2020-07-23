@@ -29,7 +29,7 @@ class myCustomPluginApi(ApiCreator.ApiTemplates.EnableDisableApi):
     def test(self):
         global foo
         print(foo)
-        Nugget+="+"
+        foo+="+"
     
 def main():
     d = dict(locals(), **globals())
